@@ -268,8 +268,23 @@ const langCss = `
 .nx-dev-langbar button:hover{background: rgba(0,244,60,0.08)}
 `;
 
+  const appLauncherCss = `
+.nx-app-launcher{position:relative;display:inline-flex;align-items:center;margin-left:12px;}
+.nx-app-launcher__btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid transparent;background:transparent;cursor:pointer;transition:background .2s var(--ease,ease),border-color .2s var(--ease,ease);padding:0;}
+.nx-app-launcher__btn:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);}
+.nx-app-launcher__btn img{width:22px;height:22px;display:block;object-fit:contain;}
+.nx-app-launcher__panel{position:absolute;top:calc(100% + 12px);right:0;width:320px;max-width:90vw;background:#0d0d0d;border:1px solid var(--glass-border,rgba(255,255,255,0.09));border-radius:16px;padding:18px 14px 14px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .22s var(--ease,ease),transform .22s var(--ease,ease),visibility .22s;z-index:1002;box-shadow:0 18px 50px rgba(0,0,0,0.6);}
+.nx-app-launcher.open .nx-app-launcher__panel{opacity:1;visibility:visible;transform:translateY(0);}
+.nx-app-launcher__title{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-secondary,#a1a1a6);margin:0 6px 12px;}
+.nx-app-launcher__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.nx-app-launcher__app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:12px;text-decoration:none;color:var(--text,#f5f5f7);transition:background .2s var(--ease,ease);}
+.nx-app-launcher__app:hover{background:rgba(255,255,255,0.06);}
+.nx-app-launcher__app img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,0.04);padding:6px;}
+.nx-app-launcher__app span{font-size:12px;font-weight:500;text-align:center;line-height:1.2;}
+@media(max-width:768px){.nx-app-launcher__panel{right:-8px;width:290px;}}
+`;
   const style = document.createElement('style');
-  style.textContent = socialCss + dropdownCss + langCss;
+  style.textContent = socialCss + dropdownCss + langCss + appLauncherCss;
   document.head.appendChild(style);
 
   const headerHtml = `
@@ -309,6 +324,36 @@ const langCss = `
         </nav>
 
         <div class="header-actions">
+          <div class="nx-app-launcher" id="nxAppLauncher">
+            <button type="button" class="nx-app-launcher__btn" id="nxAppLauncherBtn" aria-haspopup="true" aria-expanded="false" aria-label="Apps">
+              <img src="https://kikalabs-server.nexuspt.eu/images/site-nxweb/moremenu.png" alt="Apps">
+            </button>
+            <div class="nx-app-launcher__panel" role="menu">
+              <p class="nx-app-launcher__title">Apps Nexus</p>
+              <div class="nx-app-launcher__grid">
+                <a class="nx-app-launcher__app" href="https://drippi.nexuspt.eu/login" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <img src="https://drippi.nexuspt.eu/static/drippomobile.png" alt="Drippi">
+                  <span>Drippi</span>
+                </a>
+                <a class="nx-app-launcher__app" href="https://webmail.nexuspt.eu/login" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <img src="https://webmail.nexuspt.eu/static/img/icons/nmaillogo.png" alt="NMail">
+                  <span>NMail</span>
+                </a>
+                <a class="nx-app-launcher__app" href="https://cloud.nexuspt.eu/login" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <img src="https://kikalabs-server.nexuspt.eu/images/site-nxcloud/NexusCloud.png" alt="NCloud">
+                  <span>NCloud</span>
+                </a>
+                <a class="nx-app-launcher__app" href="https://nexuspt.eu/speedtest" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <img src="http://kikalabs-server.nexuspt.eu/images/site-nxweb/speedtest.png" alt="Speedtest">
+                  <span>Speedtest</span>
+                </a>
+                <a class="nx-app-launcher__app" href="https://giae.edu.nexuspt.eu/login" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <img src="https://i.ibb.co/1MQz9Dw/removal-ai-7bb1e4c8-ffaf-4859-9983-4e6ce1aca26c-image.png" alt="GIAE">
+                  <span>GIAE</span>
+                </a>
+              </div>
+            </div>
+          </div>
           <a href="https://my.nexuspt.eu/login" class="client-area" aria-label="Área do Cliente">
             <img src="https://cdn-icons-png.flaticon.com/128/5494/5494944.png" alt="Área do Cliente">
           </a>
@@ -624,6 +669,28 @@ const langCss = `
       switchLang(opt.getAttribute('data-lang'));
     });
   });
+
+  // App launcher (Google-style)
+  const nxAppLauncher = document.getElementById('nxAppLauncher');
+  const nxAppLauncherBtn = document.getElementById('nxAppLauncherBtn');
+  if (nxAppLauncher && nxAppLauncherBtn) {
+    function closeAppLauncher() {
+      nxAppLauncher.classList.remove('open');
+      nxAppLauncherBtn.setAttribute('aria-expanded', 'false');
+    }
+    function toggleAppLauncher(e) {
+      if (e) e.stopPropagation();
+      const isOpen = nxAppLauncher.classList.toggle('open');
+      nxAppLauncherBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    nxAppLauncherBtn.addEventListener('click', toggleAppLauncher);
+    document.addEventListener('click', function (e) {
+      if (!nxAppLauncher.contains(e.target)) closeAppLauncher();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAppLauncher();
+    });
+  }
 
   applyLangUI();
 })();
