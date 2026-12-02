@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-pt">
+<head>
+<meta charset="utf-8" />
+<base href="/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Projeto · NexusPT</title>
+
+<meta name="theme-color" content="#000000" />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/nexus-shared.css" />
+
+<style>
+/* ---------- Estilos locais da ficha de projeto (tokens do nexus-shared.css) ---------- */
+.projeto{padding:72px 0 88px}
+
+.projeto-grid{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:28px;
+    align-items:start;
+}
+@media(max-width:960px){ .projeto-grid{grid-template-columns:1fr;} }
+
+.projeto-card{
+    background:var(--bg-secondary);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:32px;
+    margin-bottom:20px;
+}
+.projeto-card:last-child{margin-bottom:0;}
+
+.projeto-card h2{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    margin-bottom:22px;
+}
+
+.projeto-fields{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 28px;
+}
+@media(max-width:600px){ .projeto-fields{grid-template-columns:1fr;} }
+
+.projeto-field{display:flex;flex-direction:column;gap:6px;}
+.projeto-field .lbl{
+    font-size:11px;
+    color:var(--text-tertiary);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-weight:600;
+}
+.projeto-field .val{
+    font-size:15px;
+    color:var(--text);
+    word-break:break-word;
+    font-weight:400;
+}
+.projeto-field .val.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;}
+.projeto-field.span-2{grid-column:1 / -1;}
+
+.badge{
+    display:inline-block;
+    padding:3px 12px;
+    border-radius:100px;
+    font-size:12px;
+    font-weight:600;
+    border:1px solid;
+}
+.badge.green{background:#0b2f14;color:var(--accent);border-color:rgba(0,244,60,.28);}
+.badge.amber{background:rgba(245,158,11,.12);color:#f59e0b;border-color:rgba(245,158,11,.3);}
+.badge.gray{background:rgba(255,255,255,.06);color:var(--text-secondary);border-color:var(--border);}
+.badge.blue{background:rgba(0,201,255,.12);color:#00c9ff;border-color:rgba(0,201,255,.3);}
+
+.projeto-link{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:500;
+    transition:opacity .2s var(--ease);
+}
+.projeto-link:hover{opacity:.85;text-decoration:underline;}
+
+/* ---------- Foto ---------- */
+.projeto-foto{
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--bg-tertiary);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text-tertiary);
+    font-size:14px;
+    overflow:hidden;
+}
+.projeto-foto img{width:100%;height:100%;object-fit:cover;}
+
+/* ---------- Sidebar documentos ---------- */
+.projeto-side .side-block{margin-bottom:24px;}
+.projeto-side .side-block:last-child{margin-bottom:0;}
+.projeto-side .side-title{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    margin-bottom:12px;
+}
+.projeto-doc{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    background:var(--bg-tertiary);
+    border:1px solid var(--border);
+    text-decoration:none;
+    color:var(--text);
+    margin-bottom:10px;
+    transition:border-color .3s var(--ease),transform .3s var(--ease-out);
+}
+.projeto-doc:hover{border-color:rgba(0,244,60,.3);transform:translateY(-2px);}
+.projeto-doc .doc-icon{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(0,244,60,.08);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:11px;
+    flex-shrink:0;
+    border:1px solid rgba(0,244,60,.2);
+}
+.projeto-doc .doc-meta{flex:1;min-width:0;}
+.projeto-doc .doc-name{font-size:14px;font-weight:500;letter-spacing:-.01em;}
+.projeto-doc .doc-sub{font-size:12px;color:var(--text-tertiary);margin-top:2px;}
+
+.projeto-side .quick{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    background:var(--bg-tertiary);
+    border:1px solid var(--border);
+    text-decoration:none;
+    color:var(--text);
+    margin-bottom:10px;
+    transition:border-color .3s var(--ease),transform .3s var(--ease-out);
+}
+.projeto-side .quick:hover{border-color:rgba(0,244,60,.3);transform:translateY(-2px);}
+.projeto-side .quick .q-icon{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(255,255,255,.04);
+    color:var(--text-secondary);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:13px;
+    flex-shrink:0;
+    border:1px solid var(--border);
+}
+
+@media(max-width:768px){
+    .projeto{padding:48px 0 72px;}
+    .projeto-card{padding:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<main id="conteudo">
+
+<section class="page-header">
+  <div class="wrap">
+    <div class="header-rule"></div>
+    <h1>Nome do <span>Projeto</span></h1>
+    <p>Ficha genérica do projeto — preencher os campos abaixo.</p>
+  </div>
+</section>
+
+<section class="projeto">
+  <div class="wrap">
+    <div class="projeto-grid">
+
+      <div>
+        <div class="projeto-card reveal">
+          <h2>Informação do Projeto</h2>
+          <div class="projeto-fields">
+            <div class="projeto-field">
+              <span class="lbl">Nome do projeto</span>
+              <span class="val">Nome do Projeto</span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Data de início</span>
+              <span class="val">01/01/2026</span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Estado</span>
+              <span class="val"><span class="badge green">Ativo</span></span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Servidor</span>
+              <span class="val mono">servidor-01.nexus</span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Plano pago</span>
+              <span class="val"><span class="badge amber">Sim</span></span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">App mobile</span>
+              <span class="val"><span class="badge gray">Não</span></span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Branding</span>
+              <span class="val"><a class="projeto-link" href="https://branding.exemplo.com/projeto" target="_blank" rel="noopener">Ver branding ↗</a></span>
+            </div>
+            <div class="projeto-field">
+              <span class="lbl">Email contacto</span>
+              <span class="val">contacto@projeto.com</span>
+            </div>
+            <div class="projeto-field span-2">
+              <span class="lbl">Notas / Campo genérico</span>
+              <span class="val">Preencher livremente com informação adicional sobre o projeto.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="projeto-card reveal">
+          <h2>Foto do Projeto</h2>
+          <div class="projeto-foto">
+            <span>Imagem do projeto (placeholder)</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="projeto-side">
+        <div class="projeto-card">
+          <div class="side-block">
+            <h3 class="side-title">Documentos do Projeto</h3>
+            <a class="projeto-doc" href="https://exemplo.com/docs/apresentacao.pdf" target="_blank" rel="noopener">
+              <div class="doc-icon">PDF</div>
+              <div class="doc-meta">
+                <div class="doc-name">Apresentação do Projeto</div>
+                <div class="doc-sub">PDF · link fictício</div>
+              </div>
+            </a>
+            <a class="projeto-doc" href="https://exemplo.com/docs/branding.pdf" target="_blank" rel="noopener">
+              <div class="doc-icon">PDF</div>
+              <div class="doc-meta">
+                <div class="doc-name">Branding & Identidade</div>
+                <div class="doc-sub">PDF · link fictício</div>
+              </div>
+            </a>
+            <a class="projeto-doc" href="https://exemplo.com/docs/tecnico.pdf" target="_blank" rel="noopener">
+              <div class="doc-icon">PDF</div>
+              <div class="doc-meta">
+                <div class="doc-name">Documento Técnico</div>
+                <div class="doc-sub">PDF · link fictício</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="side-block">
+            <h3 class="side-title">Links Rápidos</h3>
+            <a class="quick" href="https://branding.exemplo.com/projeto" target="_blank" rel="noopener">
+              <div class="q-icon">↗</div>
+              <div class="doc-meta">
+                <div class="doc-name">Branding externo</div>
+                <div class="doc-sub">Abrir em nova aba</div>
+              </div>
+            </a>
+            <a class="quick" href="mailto:contacto@projeto.com">
+              <div class="q-icon">@</div>
+              <div class="doc-meta">
+                <div class="doc-name">Enviar email</div>
+                <div class="doc-sub">contacto@projeto.com</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://kikalabs-server.nexuspt.eu/js/site-nxweb/fh.js"></script>
+<script src="/i18n/i18n.js" defer></script>
+<script src="/consent.js" defer></script>
+
+<script>
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
