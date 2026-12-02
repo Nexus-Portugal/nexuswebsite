@@ -4,273 +4,64 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Política de Cookies | NexusPT</title>
+<meta name="description" content="Como a NexusPT utiliza cookies essenciais, de analítica e publicidade, e como gerir as tuas preferências de consentimento." />
+<link rel="canonical" href="https://nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="pt" href="https://nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="en" href="https://en.nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="fr" href="https://fr.nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="de" href="https://de.nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="es" href="https://es.nexuspt.eu/cookies.html" />
+<link rel="alternate" hreflang="x-default" href="https://nexuspt.eu/cookies.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NexusPT" />
+<meta property="og:locale" content="pt_PT" />
+<meta property="og:title" content="Política de Cookies | NexusPT" />
+<meta property="og:description" content="Como a NexusPT utiliza cookies e como gerir o consentimento." />
+<meta property="og:url" content="https://nexuspt.eu/cookies.html" />
+<meta property="og:image" content="https://i.ibb.co/yBMfPBtC/Nexus-Afastado.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Política de Cookies | NexusPT" />
+<meta name="twitter:description" content="Como a NexusPT utiliza cookies e como gerir o consentimento." />
+<meta name="twitter:image" content="https://i.ibb.co/yBMfPBtC/Nexus-Afastado.png" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nexus-shared.css">
 
 <style>
-:root{
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #141414;
-  --bg-tertiary: #1a1a1a;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --accent-gradient: linear-gradient(135deg, #00f43c 0%, #00c9ff 100%);
-  --border-subtle: rgba(255,255,255,0.08);
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --container: 1280px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-.wrap{max-width: var(--container); margin: auto; padding: 0 24px}
 
-/* ===== HEADER ===== */
-.header{
-  position: fixed;
-  width: 100%;
-  top: 0;
-  z-index: 1000;
-  padding: 20px 0;
-  transition: all 0.4s var(--ease-smooth);
-}
-.header.scrolled{
-  padding: 12px 0;
-  background: rgba(10,10,10,0.95);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.header .wrap{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.logo img{height: 42px}
-.nav{display: flex; gap: 8px}
-.nav a{
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 14px;
-  padding: 10px 16px;
-  border-radius: 8px;
-  transition: all 0.3s var(--ease-smooth);
-}
-.nav a:hover,.nav a.active{
-  color: var(--text-primary);
-  background: rgba(255,255,255,0.08);
-}
+.content-section{padding:0 0 100px 0;max-width:900px;margin:0 auto}
+.content-section h2{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.02em;margin:48px 0 20px;color:var(--text);display:flex;align-items:center;gap:12px}
+.content-section h2::before{content:'';width:16px;height:2px;flex-shrink:0;background:var(--accent);border-radius:2px}
+.content-section h2:first-child{margin-top:0}
+.content-section h3{font-size:17px;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--text)}
+.content-section p{color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:12px}
+.content-section ul{margin:8px 0 16px 20px;color:var(--text-secondary);font-size:15px;line-height:1.8}
+.content-section ul li{margin-bottom:6px}
+.content-section strong{color:var(--text)}
+.content-section a{color:var(--accent);text-decoration:underline}
 
-/* Mobile Menu */
-.menu-toggle{
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 44px;
-  height: 44px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  cursor: pointer;
-}
-.menu-toggle span{
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--text-primary);
-  position: relative;
-}
-.menu-toggle span::before,
-.menu-toggle span::after{
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 2px;
-  background: var(--text-primary);
-  left: 0;
-}
-.menu-toggle span::before{top: -6px}
-.menu-toggle span::after{top: 6px}
-.menu-toggle.active span{background: transparent}
-.menu-toggle.active span::before{transform: rotate(45deg); top: 0}
-.menu-toggle.active span::after{transform: rotate(-45deg); top: 0}
-
-.mobile-nav{
-  display: none;
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 80%;
-  max-width: 320px;
-  height: 100vh;
-  background: var(--bg-secondary);
-  padding: 100px 32px 32px;
-  transition: right 0.4s var(--ease-smooth);
-  z-index: 999;
-  border-left: 1px solid var(--border-subtle);
-}
-.mobile-nav.active{right: 0}
-.mobile-nav a{
-  display: block;
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.mobile-nav a.active{color: var(--text-primary)}
-.mobile-overlay{
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-smooth);
-  z-index: 998;
-}
-.mobile-overlay.active{opacity: 1}
-
-/* ===== PAGE HEADER ===== */
-.page-header{
-  padding-top: 140px;
-  padding-bottom: 60px;
-  text-align: center;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.page-header h1{
-  font-size: clamp(28px, 4vw, 48px);
-  font-weight: 600;
-  margin-bottom: 12px;
-  letter-spacing: -0.02em;
-}
-.page-header p{
-  color: var(--text-secondary);
-  font-size: 18px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* ===== CONTENT ===== */
-.privacy-section{padding: 80px 0; max-width: 900px; margin: 0 auto}
-.privacy-section h2{
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 600;
-  margin-bottom: 24px;
-  margin-top: 48px;
-  color: var(--text-primary);
-}
-.privacy-section h3{
-  font-size: 18px;
-  font-weight: 600;
-  margin-top: 32px;
-  margin-bottom: 12px;
-  color: var(--text-primary);
-}
-.privacy-section p{
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 12px;
-}
-.privacy-section ul{
-  margin: 8px 0 16px 20px;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.8;
-}
-.privacy-section ul li{margin-bottom: 6px}
-.privacy-section strong{color: var(--text-primary)}
-.privacy-section a{
-  color: #00f43c;
-  text-decoration: underline;
-}
-
-/* ===== FOOTER ===== */
-.footer{
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-subtle);
-  padding: 60px 0 30px;
-  text-align: center;
-}
-.footer-links{display: flex; justify-content: center; gap: 32px; margin-bottom: 30px; flex-wrap: wrap}
-.footer-links a{
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 14px;
-}
-.footer-links a:hover{color: var(--text-primary)}
-.footer p{color: var(--text-secondary); font-size: 14px}
-
-/* ===== CLIENT AREA ICON ===== */
-.client-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 1rem;
-  text-decoration: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.client-area img {
-  width: 32px;
-  height: 32px;
-  display: block;
-}
-.client-area:hover {
-  transform: scale(1.1);
-  opacity: 0.85;
-}
-
-/* ===== ANIMATIONS ===== */
-.fade-in{
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.5s var(--ease-smooth);
-}
-.fade-in.show{opacity: 1; transform: translateY(0)}
-
-/* ===== SCROLL PROGRESS ===== */
-.scroll-progress{
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: var(--accent-gradient);
-  z-index: 1001;
-  transition: width 0.1s linear;
-}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width: 768px){
-  .menu-toggle{display: flex}
-  .mobile-nav{display: block}
-  .mobile-overlay{display: block}
-  .nav{display: none}
-  .page-header{padding-top: 100px; padding-bottom: 40px}
-  .privacy-section{padding: 60px 24px}
-  .client-area { display: none; }
+@media(max-width:768px){
+  .content-section{padding:0 24px 80px}
 }
 </style>
 </head>
-
 <body>
+
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
+
+<main id="conteudo">
 
 <section class="page-header">
   <div class="wrap">
+    <div class="header-rule"></div>
     <h1>Política de Cookies</h1>
     <p>Saiba mais sobre como utilizamos cookies e tecnologias semelhantes.</p>
   </div>
 </section>
 
-<section class="privacy-section">
+<section class="content-section">
   <div class="wrap">
 
     <h2>1. O que são Cookies?</h2>
@@ -293,9 +84,7 @@ body{
 
     <h3>Cookies de Publicidade</h3>
     <p>Estes cookies podem ser definidos no nosso site pelos nossos parceiros de publicidade. Podem ser usados por essas empresas para construir um perfil dos seus interesses e mostrar anúncios relevantes noutros websites.</p>
-    <ul>
-      <li><strong>AdCash</strong> — publicidade personalizada em alguns dos nossos sites</li>
-    </ul>
+    <ul><li><strong>AdCash</strong> — publicidade personalizada em alguns dos nossos sites</li></ul>
 
     <h3>Cookies de Funcionalidade</h3>
     <p>Estes cookies permitem que o website forneça funcionalidades e personalização melhoradas. Podem ser definidos por nós ou por terceiros cujos serviços adicionámos às nossas páginas.</p>
@@ -343,28 +132,36 @@ body{
   </div>
 </section>
 
-<script src="https://kikalabs-server.nexuspt.eu/js/site-nxweb/fh.js"></script>
-<script>
-const fadeElements = document.querySelectorAll('.fade-in');
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-      fadeObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-fadeElements.forEach(el => fadeObserver.observe(el));
+</main>
 
-// Override footer links
-(function() {
-  const footerLinks = document.querySelectorAll('.footer-links a');
-  if (footerLinks.length >= 4) {
-    footerLinks[0].href = 'cookies.html';
-    footerLinks[1].href = 'privacidade.html';
-    footerLinks[2].href = 'termos.html';
-    footerLinks[3].href = '#';
+<script src="https://kikalabs-server.nexuspt.eu/js/site-nxweb/fh.js"></script>
+<script src="i18n/i18n.js" defer></script>
+<script src="consent.js" defer></script>
+
+<script>
+(function () {
+  document.querySelectorAll('.nav a.active, .mobile-nav a.active').forEach(function (a) {
+    a.setAttribute('aria-current', 'page');
+  });
+  var t = document.getElementById('menuToggle');
+  if (t) {
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', function () {
+      var nav = document.getElementById('mobileNav');
+      t.setAttribute('aria-expanded', String(nav.classList.contains('active')));
+    });
   }
+})();
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) { entry.target.classList.add('show'); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+(function() {
+  const links = document.querySelectorAll('.footer-links a');
+  if(links.length >= 4) { links[0].href = 'cookies.html'; links[1].href = 'privacidade.html'; links[2].href = 'termos.html'; links[3].href = '#'; }
 })();
 </script>
 

@@ -1,8 +1,10 @@
-# Nexus Portugal v1 robots by Gabriel V.
-
-
+# Nexus Portugal robots
 User-agent: *
 Allow: /
 
-# Sitemap
+# Sitemaps
 Sitemap: https://nexuspt.eu/sitemap.xml
+Sitemap: https://en.nexuspt.eu/sitemap-en.xml
+Sitemap: https://fr.nexuspt.eu/sitemap-fr.xml
+Sitemap: https://de.nexuspt.eu/sitemap-de.xml
+Sitemap: https://es.nexuspt.eu/sitemap-es.xml
