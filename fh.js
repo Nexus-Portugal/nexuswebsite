@@ -509,6 +509,21 @@ const langCss = `
   const menuToggle = document.getElementById('menuToggle');
   const mobileNav = document.getElementById('mobileNav');
   const mobileOverlay = document.getElementById('mobileOverlay');
+  const nxAppLauncher = document.getElementById('nxAppLauncher');
+  const nxAppLauncherBtn = document.getElementById('nxAppLauncherBtn');
+
+  function closeAppLauncher() {
+    if (!nxAppLauncher) return;
+    nxAppLauncher.classList.remove('open');
+    if (nxAppLauncherBtn) nxAppLauncherBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeLangSwitch() {
+    const sw = document.getElementById('langSwitch');
+    const btn = document.getElementById('langSwitchBtn');
+    if (sw) sw.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
 
   function closeMenu() {
     menuToggle.classList.remove('active');
@@ -518,6 +533,9 @@ const langCss = `
   }
 
   function openMenu() {
+    // Um painel aberto de cada vez.
+    closeAppLauncher();
+    closeLangSwitch();
     menuToggle.classList.add('active');
     mobileNav.classList.add('active');
     mobileOverlay.classList.add('active');
@@ -651,6 +669,7 @@ const langCss = `
       e.stopPropagation();
       const isOpen = langSwitch.classList.toggle('open');
       langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) closeAppLauncher();
     });
 
     document.addEventListener('click', function (e) {
@@ -676,17 +695,16 @@ const langCss = `
   });
 
   // App launcher (Google-style)
-  const nxAppLauncher = document.getElementById('nxAppLauncher');
-  const nxAppLauncherBtn = document.getElementById('nxAppLauncherBtn');
+  // closeAppLauncher/closeLangSwitch estão definidos acima para o menu mobile os poder fechar.
   if (nxAppLauncher && nxAppLauncherBtn) {
-    function closeAppLauncher() {
-      nxAppLauncher.classList.remove('open');
-      nxAppLauncherBtn.setAttribute('aria-expanded', 'false');
-    }
     function toggleAppLauncher(e) {
       if (e) e.stopPropagation();
       const isOpen = nxAppLauncher.classList.toggle('open');
       nxAppLauncherBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) {
+        closeMenu();
+        closeLangSwitch();
+      }
     }
     nxAppLauncherBtn.addEventListener('click', toggleAppLauncher);
     document.addEventListener('click', function (e) {
