@@ -281,7 +281,13 @@ const langCss = `
 .nx-app-launcher__app:hover{background:rgba(255,255,255,0.06);}
 .nx-app-launcher__app img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,0.04);padding:6px;}
 .nx-app-launcher__app span{font-size:12px;font-weight:500;text-align:center;line-height:1.2;}
-@media(max-width:768px){.nx-app-launcher__panel{right:-8px;width:290px;}}
+@media(max-width:768px){
+.header-actions{margin-left:auto;}
+.header-actions .lang-switch{display:none;}
+.header-actions .client-area{display:none;}
+.nx-app-launcher{margin-left:0;margin-right:4px;}
+.nx-app-launcher__panel{right:-8px;width:290px;}
+}
 `;
   const style = document.createElement('style');
   style.textContent = socialCss + dropdownCss + langCss + appLauncherCss;
@@ -416,7 +422,6 @@ const langCss = `
               <button type="button" data-lang="es">Español <i class="fas fa-check" aria-hidden="true"></i></button>
             </div>
             </div>
-          </div>
         </nav>
       </div>
     </header>`;
