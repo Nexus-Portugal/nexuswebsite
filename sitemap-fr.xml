@@ -132,4 +132,43 @@
     <priority>0.4</priority>
   </url>
 
+  <url>
+    <loc>https://fr.nexuspt.eu/apps/android</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://nexuspt.eu/apps/android"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://en.nexuspt.eu/apps/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr.nexuspt.eu/apps/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://de.nexuspt.eu/apps/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://es.nexuspt.eu/apps/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexuspt.eu/apps/android"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://fr.nexuspt.eu/apps/android/nmail</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://nexuspt.eu/apps/android/nmail"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://en.nexuspt.eu/apps/android/nmail"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr.nexuspt.eu/apps/android/nmail"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://de.nexuspt.eu/apps/android/nmail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://es.nexuspt.eu/apps/android/nmail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexuspt.eu/apps/android/nmail"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://fr.nexuspt.eu/apps/android/drippi</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://nexuspt.eu/apps/android/drippi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://en.nexuspt.eu/apps/android/drippi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fr.nexuspt.eu/apps/android/drippi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://de.nexuspt.eu/apps/android/drippi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://es.nexuspt.eu/apps/android/drippi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexuspt.eu/apps/android/drippi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

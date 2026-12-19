@@ -41,16 +41,15 @@
     position:relative;
     max-width:960px;
     margin:0;
-    background:var(--bg-secondary);
+    aspect-ratio:12/5;
+    min-height:220px;
+    background:
+        var(--bg-secondary)
+        url('https://kikalabs-server.nexuspt.eu/images/site-nxweb/nmailprimeiroad.png')
+        center top / cover no-repeat;
     border:1px solid var(--border);
     border-radius:var(--radius-lg);
     overflow:hidden;
-}
-
-.nmail-art img{
-    display:block;
-    width:100%;
-    height:auto;
 }
 
 .nmail-art::after{
@@ -119,6 +118,177 @@
     font-weight:600;
     letter-spacing:-.02em;
     margin-bottom:24px;
+}
+
+.nmail-app{
+    padding:0 0 96px;
+}
+
+.nmail-app-card{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:48px;
+    align-items:center;
+    padding:44px;
+    background:var(--bg-secondary);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+}
+
+.nmail-app-head{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:16px;
+}
+
+.nmail-app-icon{
+    display:block;
+    flex:0 0 auto;
+    width:64px;
+    height:64px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    background:#000;
+}
+
+.nmail-app-tag{
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+}
+
+.nmail-app-card h2{
+    font-size:clamp(22px,2.6vw,30px);
+    font-weight:600;
+    letter-spacing:-.025em;
+    line-height:1.2;
+}
+
+.nmail-app-desc{
+    max-width:400px;
+    color:var(--text-secondary);
+    font-size:15px;
+    margin-bottom:24px;
+}
+
+.nmail-app-actions{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.nmail-app-download{
+    display:inline-flex;
+    border-radius:8px;
+    transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+
+.nmail-app-download img{
+    display:block;
+    width:172px;
+    height:61px;
+}
+
+.nmail-app-download:hover{
+    opacity:.88;
+    transform:translateY(-1px);
+}
+
+.nmail-shots{
+    position:relative;
+    width:250px;
+}
+
+.nmail-shots::before{
+    content:'';
+    position:absolute;
+    inset:-40px -30px;
+    background:radial-gradient(closest-side,rgba(0,244,60,.1),transparent);
+    pointer-events:none;
+}
+
+.nmail-shots-viewport{
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:28px;
+    background:var(--bg-tertiary);
+    aspect-ratio:369/760;
+}
+
+.nmail-shots-track{
+    display:flex;
+    height:100%;
+    transition:transform .65s var(--ease-out);
+}
+
+.nmail-shots-track img{
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+    display:block;
+}
+
+.nmail-shots-nav{
+    position:absolute;
+    top:50%;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    height:30px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    background:rgba(0,0,0,.6);
+    color:var(--text);
+    font-size:14px;
+    line-height:1;
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(-50%);
+    transition:opacity .3s var(--ease),border-color .3s var(--ease);
+}
+
+.nmail-shots:hover .nmail-shots-nav,
+.nmail-shots-nav:focus-visible{
+    opacity:1;
+}
+
+.nmail-shots-nav:hover{
+    border-color:rgba(255,255,255,.25);
+}
+
+.nmail-shots-prev{left:10px}
+.nmail-shots-next{right:10px}
+
+.nmail-shots-dots{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    margin-top:16px;
+}
+
+.nmail-shots-dots button{
+    width:7px;
+    height:7px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.22);
+    cursor:pointer;
+    transition:background .3s var(--ease),transform .3s var(--ease);
+}
+
+.nmail-shots-dots button.active{
+    background:var(--accent);
+    transform:scale(1.25);
 }
 
 .nmail-plans{
@@ -260,6 +430,25 @@
         padding:48px 0 80px;
     }
 
+    .nmail-app{
+        padding-bottom:64px;
+    }
+
+    .nmail-app-card{
+        grid-template-columns:1fr;
+        gap:36px;
+        padding:28px;
+    }
+
+    .nmail-shots{
+        justify-self:center;
+        width:min(250px,100%);
+    }
+
+    .nmail-shots-nav{
+        opacity:1;
+    }
+
     .nmail-plans{
         padding:40px 0 80px;
     }
@@ -307,11 +496,6 @@
 <section class="nmail">
     <div class="wrap">
         <figure class="nmail-art reveal">
-            <img
-                src="https://kikalabs-server.nexuspt.eu/images/site-nxweb/nmailprimeiroad.png"
-                alt="NexusMail, o serviço de email da NexusPT"
-            />
-
             <a
                 class="nmail-cta"
                 href="https://webmail.nexuspt.eu"
@@ -319,6 +503,67 @@
                 Aceder ao NexusMail →
             </a>
         </figure>
+    </div>
+</section>
+
+<section class="nmail-app">
+    <div class="wrap">
+        <div class="nmail-app-card reveal">
+
+            <div class="nmail-app-info">
+                <div class="nmail-app-head">
+                    <img
+                        class="nmail-app-icon"
+                        src="https://img.utdstc.com/icon/428/518/428518d1c8cd535d927bbcfc94a2463540997e523097a7a22d3157c8418e24b9:100"
+                        alt="Ícone da aplicação NMail"
+                        width="64"
+                        height="64"
+                    />
+                    <div>
+                        <p class="nmail-app-tag">Aplicação Android</p>
+                        <h2>Leva o NMail contigo</h2>
+                    </div>
+                </div>
+
+                <p class="nmail-app-desc">
+                    Recebe avisos de correio novo no telemóvel. Mesma conta, mesma caixa, mesmas pastas.
+                </p>
+
+                <div class="nmail-app-actions">
+                    <a
+                        class="nmail-app-download"
+                        href="https://nmail.en.uptodown.com/android"
+                        title="Download NMail"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src="https://stc.utdstc.com/img/mediakit/download-aao-big-w.png"
+                            alt="Download NMail"
+                            width="172"
+                            height="61"
+                        />
+                    </a>
+                </div>
+            </div>
+
+            <div class="nmail-shots" id="nmailShots">
+                <div class="nmail-shots-viewport">
+                    <div class="nmail-shots-track" id="nmailShotsTrack">
+                        <img src="https://img.utdstc.com/screen/f4f/302/f4f302a7647ca4c1cd2ae8c7b28da898c8f0381cebf2a7d811cca8b426d31a98:800" alt="NMail — captura de ecrã 1" loading="eager" />
+                        <img src="https://img.utdstc.com/screen/409/94b/40994b04ae6fc18cf2708b77dc6d45ff074fcba35f263892d10238044db9b2ea:800" alt="NMail — captura de ecrã 2" loading="lazy" />
+                        <img src="https://img.utdstc.com/screen/129/1e9/1291e9ce0102a456a4b544a0b3452f19c6c7a45194988ed512e9f5fa735706bd:800" alt="NMail — captura de ecrã 3" loading="lazy" />
+                        <img src="https://img.utdstc.com/screen/0ce/ebc/0ceebc39164ba9c44dd721170aa13b47c3b80b571679bd397da5346931a122f3:800" alt="NMail — captura de ecrã 4" loading="lazy" />
+                        <img src="https://img.utdstc.com/screen/ea0/caa/ea0caa2c9b9527d8116f4d2f1f7dcb5894905575a0355ad7d8ef2d1c49def6e7:800" alt="NMail — captura de ecrã 5" loading="lazy" />
+                        <img src="https://img.utdstc.com/screen/7d1/bc1/7d1bc1258970cfeb1ac5869a2496603691056c5bd55e3831cf6df6861f6b92cb:800" alt="NMail — captura de ecrã 6" loading="lazy" />
+                    </div>
+                    <button class="nmail-shots-nav nmail-shots-prev" type="button" aria-label="Captura anterior">‹</button>
+                    <button class="nmail-shots-nav nmail-shots-next" type="button" aria-label="Captura seguinte">›</button>
+                </div>
+                <div class="nmail-shots-dots" id="nmailShotsDots"></div>
+            </div>
+
+        </div>
     </div>
 </section>
 
@@ -425,6 +670,82 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => {
     revealObserver.observe(el);
 });
+
+(function () {
+    const root = document.getElementById('nmailShots');
+    if (!root) return;
+
+    const track = document.getElementById('nmailShotsTrack');
+    const dotsBox = document.getElementById('nmailShotsDots');
+    const slides = Array.from(track.querySelectorAll('img'));
+    const total = slides.length;
+    let index = 0;
+    let timer = null;
+    let paused = false;
+
+    const dots = slides.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Ir para a captura ' + (i + 1));
+        dot.addEventListener('click', () => {
+            go(i);
+            restart();
+        });
+        dotsBox.appendChild(dot);
+        return dot;
+    });
+
+    function go(i) {
+        index = (i + total) % total;
+        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+        dots.forEach((d, n) => d.classList.toggle('active', n === index));
+    }
+
+    function next() { go(index + 1); }
+    function prev() { go(index - 1); }
+
+    function stop() {
+        if (timer) clearInterval(timer);
+        timer = null;
+    }
+
+    function restart() {
+        stop();
+        if (paused) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(next, 3500);
+    }
+
+    root.querySelector('.nmail-shots-prev').addEventListener('click', () => { prev(); restart(); });
+    root.querySelector('.nmail-shots-next').addEventListener('click', () => { next(); restart(); });
+
+    root.addEventListener('mouseenter', () => { paused = true; stop(); });
+    root.addEventListener('mouseleave', () => { paused = false; restart(); });
+    root.addEventListener('focusin', () => { paused = true; stop(); });
+    root.addEventListener('focusout', () => { paused = false; restart(); });
+
+    let startX = null;
+    root.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+    }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) {
+            if (dx < 0) next(); else prev();
+            restart();
+        }
+        startX = null;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else restart();
+    });
+
+    go(0);
+    restart();
+})();
 </script>
 
 </body>

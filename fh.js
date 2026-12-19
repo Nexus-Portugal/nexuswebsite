@@ -357,6 +357,10 @@ const langCss = `
                   <img src="https://i.ibb.co/1MQz9Dw/removal-ai-7bb1e4c8-ffaf-4859-9983-4e6ce1aca26c-image.png" alt="GIAE">
                   <span>GIAE</span>
                 </a>
+                <a class="nx-app-launcher__app" href="/apps/android" role="menuitem">
+                  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/android.png" alt="Apps Android">
+                  <span>Apps Android</span>
+                </a>
               </div>
             </div>
           </div>

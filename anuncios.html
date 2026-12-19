@@ -65,6 +65,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-ser
 }
 .content-section a.test-link:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(0,244,60,0.2)}
 
+.ad-slot{position:relative;width:100%;max-width:728px;height:320px;margin:40px auto 0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-secondary)}
+.ad-slot iframe{display:block;width:100%;height:100%;border:0;background:transparent}
+
 .footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:48px 0 24px;text-align:center}
 .footer-links{display:flex;justify-content:center;gap:28px;margin-bottom:28px;flex-wrap:wrap}
 .footer-links a{color:var(--text-secondary);text-decoration:none;font-size:12px;transition:color .3s var(--ease);letter-spacing:.02em}
@@ -78,6 +81,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-ser
   .menu-toggle{display:flex}.mobile-nav{display:block}.mobile-overlay.active{display:block}.nav{display:none}
   .page-header{padding-top:90px;padding-bottom:60px}
   .content-section{padding:0 24px 80px}
+  .ad-slot{height:260px}
   .footer{padding:36px 0 20px}.footer-links{gap:20px}
 }
 </style>
@@ -100,10 +104,19 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-ser
       <p>Descobre ofertas exclusivas e promoções selecionadas para ti.</p>
       <a href="https://omg10.com/4/11035372" class="test-link" target="_blank" rel="noopener noreferrer">teste →</a>
     </div>
+
+    <div class="ad-slot">
+      <iframe
+        src="anuncio-frame.html"
+        title="Anúncio"
+        loading="lazy"
+        sandbox="allow-scripts"
+        referrerpolicy="no-referrer"
+        allow="autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'"
+      ></iframe>
+    </div>
   </div>
 </section>
-
-<iframe src="anuncio-frame.html" title="Anúncio" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:transparent;"></iframe>
 
 <script src="https://kikalabs-server.nexuspt.eu/js/site-nxweb/fh.js"></script>
 
